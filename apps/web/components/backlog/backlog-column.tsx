@@ -69,7 +69,10 @@ export function BacklogColumn({
         </span>
       </div>
 
-      <div className="bl-scroll flex min-w-0 flex-col gap-1.5 xl:-mr-1 xl:max-h-[calc(100vh-16rem)] xl:min-h-[190px] xl:overflow-y-auto xl:overflow-x-hidden xl:pr-1">
+      {/* `*:shrink-0`: a lista tem altura máxima e rola, e o card tem `overflow-hidden`,
+          que zera a altura mínima automática de um item flex. Sem isso, com mais cards
+          do que cabem, o flex encolhe todos até virarem tracinhos em vez de rolar. */}
+      <div className="bl-scroll flex min-w-0 flex-col gap-1.5 *:shrink-0 xl:-mr-1 xl:max-h-[calc(100vh-16rem)] xl:min-h-[190px] xl:overflow-y-auto xl:overflow-x-hidden xl:pr-1">
         {children}
         {empty ? (
           <p className="grid min-h-16 place-items-center rounded-control border-[1.5px] border-dashed border-ink-line px-2.5 py-4 text-center font-mono text-[10px] font-semibold leading-[1.6] text-ink-faint">

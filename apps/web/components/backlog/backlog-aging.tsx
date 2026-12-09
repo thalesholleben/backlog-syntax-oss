@@ -92,7 +92,10 @@ export function BacklogAging({ items }: { items: AgedTask[] }) {
         ))}
       </div>
 
-      <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_296px]">
+      {/* `grid-cols-1` é `minmax(0, 1fr)`: sem ele a trilha única do celular cresce até a
+          largura do título mais longo de "As mais paradas" (truncate é nowrap) e a página
+          ganha rolagem lateral. */}
+      <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-[minmax(0,1fr)_296px]">
         <div className="min-w-0 rounded-panel bg-panel px-1 py-1.5">
           <svg
             viewBox={`0 0 ${W} ${H}`}
